@@ -14,20 +14,18 @@ sitemap.xml       one-URL sitemap (update <lastmod> when you edit)
 Keep them all in the same folder.
 
 ## Deploy (pick one — all free)
-- **Cloudflare Pages / Netlify / Vercel:** drag the folder in, or connect a Git repo. No build command; output dir = the folder. Then point oxfordtechconsulting.com at it (the domain is registered but currently parked).
+- **Cloudflare Pages / Netlify / Vercel:** drag the folder in, or connect a Git repo. No build command; output dir = the folder. Then point oxfordtechconsultants.com at it.
 - **Locally:** `npx serve .`
 
 ## Before you go live — replace these (all quick)
-1. **Contact form** — `action` is `https://formspree.io/f/your-form-id`. Make a free Formspree form and paste your endpoint. Until then the form shows a demo "thanks" rather than sending. (Prefer Netlify Forms or Cloudflare? Say so and I'll switch it.)
-2. **Email** — `george@oxfordtechconsulting.com` (contact card, footer, mailto fallback). Confirm or change.
-3. **Book-a-call link** — `https://cal.com/your-handle` → your real Cal.com / Calendly URL.
-4. **Analytics** — a Plausible snippet is in the `<head>`, commented out. Uncomment it, or enable free Cloudflare Web Analytics if you deploy there.
-5. **Testimonials** — the page ships with an honest "why one person, not an agency" section instead of fake quotes. When you have real testimonials, there's a ready-to-paste template in an HTML comment just above that section — swap it in (real quotes convert best).
-6. **Trust-strip numbers** — "15+ yrs", "10,000+ customers" are truthful from your background but now public claims; confirm you're happy with them.
-7. **Map** — keyless Google Maps embed of the Oxford area (no exact address). Swap to a pin or a Google Reviews widget if you prefer.
+1. **Contact form** — wired to a Google Form (form ID `1FAIpQLSeB1wcxL0DhRsuORsZgkkP3OAZEw9t_alezEM0UC9W8rGnyIA`). Submissions land in the Form's responses spreadsheet. Test once after deploy. If you ever recreate the Form, the action URL and the four `entry.NNNNNN` ID values in the contact `<form>` need re-extracting from `FB_PUBLIC_LOAD_DATA_` in the Form's viewform HTML.
+2. **Email** — `george@oxfordtechconsultants.com` (contact card, footer, mailto fallback). Confirm or change.
+3. **Analytics** — a Plausible snippet is in the `<head>`, commented out. Uncomment it, or enable free Cloudflare Web Analytics if you deploy there.
+4. **Testimonials** — the page ships with an honest "why one person, not an agency" section instead of fake quotes. When you have real testimonials, there's a ready-to-paste template in an HTML comment just above that section — swap it in (real quotes convert best).
+5. **Trust-strip numbers** — "15+ yrs", "10,000+ customers" are truthful from your background but now public claims; confirm you're happy with them.
 
 ## Domain
-Checked live: **oxfordtechconsulting.com** is registered (currently a parking page); **oxfordtechconsultants.com** does not resolve. Canonical, Open Graph and schema all use oxfordtechconsulting.com.
+Canonical: **oxfordtechconsultants.com** (plural — matches the GitHub repo name and the email address). Canonical, Open Graph, JSON-LD schema and the Plausible analytics `data-domain` all reference it.
 
 ## SEO — already done
 - Title, meta description, canonical, robots.txt, sitemap.xml

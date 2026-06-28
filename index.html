@@ -8,22 +8,22 @@
 
 <title>Oxford Tech Consulting | Senior Software, AI &amp; Product Consultant</title>
 <meta name="description" content="Oxford-based senior software, AI and product consultant. Codebase reviews, code fixes, AI integration, SEO and fractional CTO services for SMEs and corporates — plain English, startup pace." />
-<link rel="canonical" href="https://oxfordtechconsulting.com/" />
+<link rel="canonical" href="https://oxfordtechconsultants.com/" />
 <meta name="robots" content="index,follow" />
 
 <!-- Open Graph / social -->
 <meta property="og:type" content="website" />
-<meta property="og:url" content="https://oxfordtechconsulting.com/" />
+<meta property="og:url" content="https://oxfordtechconsultants.com/" />
 <meta property="og:title" content="Oxford Tech Consulting | Senior Software, AI &amp; Product Consultant" />
 <meta property="og:description" content="Senior engineering, AI and product help for SMEs and corporates — in plain English, at startup pace. Oxford-based, UK &amp; remote." />
-<meta property="og:image" content="https://oxfordtechconsulting.com/og-image.jpg" />
+<meta property="og:image" content="https://oxfordtechconsultants.com/og-image.jpg" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:locale" content="en_GB" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Oxford Tech Consulting" />
 <meta name="twitter:description" content="Senior software, AI &amp; product consulting — plain English, startup pace." />
-<meta name="twitter:image" content="https://oxfordtechconsulting.com/og-image.jpg" />
+<meta name="twitter:image" content="https://oxfordtechconsultants.com/og-image.jpg" />
 
 <link rel="icon" href="favicon.svg" type="image/svg+xml" />
 <link rel="apple-touch-icon" href="favicon.svg" />
@@ -39,8 +39,8 @@
   "@context": "https://schema.org",
   "@type": "ProfessionalService",
   "name": "Oxford Tech Consulting",
-  "url": "https://oxfordtechconsulting.com/",
-  "image": "https://oxfordtechconsulting.com/og-image.jpg",
+  "url": "https://oxfordtechconsultants.com/",
+  "image": "https://oxfordtechconsultants.com/og-image.jpg",
   "description": "Senior software, AI and product consulting for SMEs and corporates. Codebase reviews, code fixes, AI integration, website performance and SEO, product-market fit research, technical hiring, fractional CTO and technical due diligence.",
   "areaServed": [
     { "@type": "Place", "name": "Oxford" },
@@ -84,7 +84,7 @@
 </script>
 
 <!-- Analytics — privacy-friendly, no cookie banner needed. Uncomment and set your domain once live:
-<script defer data-domain="oxfordtechconsulting.com" src="https://plausible.io/js/script.js"></script>
+<script defer data-domain="oxfordtechconsultants.com" src="https://plausible.io/js/script.js"></script>
      (Or, if you deploy to Cloudflare Pages, enable free Cloudflare Web Analytics in the dashboard — zero code.) -->
 
 <style>
@@ -264,8 +264,27 @@
   option{color:#12161D;background-color:#fff}
   form .btn-primary{border:0;cursor:pointer;font:inherit;font-weight:600;font-size:15px;margin-top:4px;justify-self:start;padding:14px 26px}
   .form-note{font-size:13px;color:#9fb0c4;margin-top:2px}
-  .form-ok{display:none;background:rgba(251,97,7,.14);border:1px solid var(--signal);color:#FFD2B0;padding:14px 16px;border-radius:12px;font-size:15px}
-  .form-ok.show{display:block}
+  /* form → success cross-fade. Form keeps its layout space so the page never jumps. */
+  .form-stage{position:relative}
+  .form-stage > form{transition:opacity .28s ease, transform .28s ease}
+  .form-ok{
+    position:absolute;inset:0;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px;
+    padding:32px 28px;border-radius:14px;
+    background:rgba(251,97,7,.10);border:1px solid var(--signal);
+    opacity:0;pointer-events:none;transform:translateY(8px);
+    transition:opacity .35s ease .04s, transform .35s ease .04s
+  }
+  .form-stage.sent > form{opacity:0;pointer-events:none;transform:translateY(-4px)}
+  .form-stage.sent .form-ok{opacity:1;pointer-events:auto;transform:none}
+  .form-ok h3{font-family:'Bricolage Grotesque';font-weight:700;font-size:22px;color:#fff;letter-spacing:-.01em}
+  .form-ok p{font-size:15px;color:#dbe4f0;max-width:36ch}
+  @media (prefers-reduced-motion:reduce){
+    .form-stage > form, .form-ok{transition:none}
+    .form-ok{transform:none}
+  }
+  /* Honeypot — invisible to humans, visible to dumb bots that fill every input. */
+  .hp{position:absolute !important;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}
 
   .contact-aside .blk{border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:22px 24px;margin-bottom:16px}
   .contact-aside .blk .t{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#FFB07A;margin-bottom:8px}
@@ -275,10 +294,6 @@
   .socials{display:flex;gap:12px;margin-top:4px}
   .socials a{font-size:14px;color:#c4d0de;text-decoration:none;border:1px solid rgba(255,255,255,.2);padding:8px 14px;border-radius:9px}
   .socials a:hover{border-color:var(--signal);color:#fff}
-
-  /* ---------- MAP ---------- */
-  .map{line-height:0;background:var(--oxford)}
-  .map iframe{width:100%;height:380px;border:0;filter:grayscale(.3)}
 
   /* ---------- FOOTER ---------- */
   footer.site{background:var(--ink);color:#aeb4bd;padding:48px 0 36px}
@@ -300,8 +315,8 @@
 <header class="nav" id="nav">
   <div class="wrap nav-inner">
     <a class="brand" href="#top" aria-label="Oxford Tech Consulting home">
-      <svg width="26" height="26" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 4 L31 36 L20 29 L9 36 Z" fill="#002147"/></svg>
-      <span class="name"><b>Oxford</b> <span>Tech</span></span>
+      <svg width="26" height="26" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 4 L31 36 L20 29 L9 36 Z" fill="#FB6107"/></svg>
+      <span class="name"><b>Oxford</b> <span>Tech Consulting</span></span>
     </a>
     <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu">
       <span></span><span></span><span></span>
@@ -310,7 +325,7 @@
       <a href="#services">Services</a>
       <a href="#approach">Approach</a>
       <a href="#about">About</a>
-      <a href="#contact" class="cta">Book a call</a>
+      <a href="#contact" class="cta">Get in touch</a>
     </nav>
   </div>
 </header>
@@ -524,50 +539,40 @@
     <div class="sec-head">
       <span class="eyebrow">Get in touch</span>
       <h2>Tell me what you're working on</h2>
-      <p>The more detail the better — but even a one-liner is fine. I reply within one working day.</p>
+      <p>The more detail the better — but even a one-liner is fine. I'll reply as soon as I'm back at my desk.</p>
     </div>
     <div class="contact-grid">
-      <div>
-        <!-- TODO: replace action with your Formspree (or other) endpoint -->
-        <form id="contactForm" action="https://formspree.io/f/your-form-id" method="POST" novalidate>
-          <div class="row2">
-            <div><label for="name">Name</label><input id="name" name="name" type="text" placeholder="Jane Smith" required /></div>
-            <div><label for="email">Email</label><input id="email" name="email" type="email" placeholder="jane@company.com" required /></div>
+      <div class="form-stage" id="formStage">
+        <form id="contactForm" action="https://docs.google.com/forms/d/e/1FAIpQLSeB1wcxL0DhRsuORsZgkkP3OAZEw9t_alezEM0UC9W8rGnyIA/formResponse" method="POST" novalidate>
+          <div class="hp" aria-hidden="true">
+            <label for="website">Website (leave blank)</label>
+            <input id="website" name="website" type="text" tabindex="-1" autocomplete="off" />
           </div>
           <div class="row2">
-            <div><label for="company">Company <span style="color:#7b8aa0">(optional)</span></label><input id="company" name="company" type="text" placeholder="Acme Ltd" /></div>
-            <div><label for="need">What do you need?</label>
-              <select id="need" name="need">
-                <option>Codebase review / audit</option>
-                <option>Code fixes / remediation</option>
-                <option>AI integration</option>
-                <option>Website, performance &amp; SEO</option>
-                <option>Product-market fit research</option>
-                <option>Technical hiring &amp; vetting</option>
-                <option>Geospatial &amp; data visualisation</option>
-                <option>AI engineering enablement</option>
-                <option>Responsible AI advisory</option>
-                <option>Fractional CTO / leadership</option>
-                <option>Technical due diligence</option>
-                <option>Something else</option>
-              </select>
-            </div>
+            <div><label for="name">Name</label><input id="name" name="entry.329335532" type="text" placeholder="Jane Smith" required /></div>
+            <div><label for="email">Email</label><input id="email" name="entry.114554541" type="email" placeholder="jane@company.com" required /></div>
           </div>
-          <div><label for="message">Message</label><textarea id="message" name="message" rows="4" placeholder="A few lines about your project, timeline and goals…" required></textarea></div>
+          <div class="row2">
+            <div><label for="phone">Phone <span style="color:#7b8aa0">(optional)</span></label><input id="phone" name="entry.1372282562" type="tel" placeholder="Your number" /></div>
+            <div><label for="company">Company <span style="color:#7b8aa0">(optional)</span></label><input id="company" name="entry.1934747598" type="text" placeholder="Your company" /></div>
+          </div>
+          <div><label for="message">Message</label><textarea id="message" name="entry.250928484" rows="4" placeholder="A few lines about your project, timeline and goals…" required></textarea></div>
           <button type="submit" class="btn-primary btn">Send message</button>
-          <p class="form-note">No spam, ever. Your details go straight to me.</p>
-          <div class="form-ok" id="formOk">Thanks — your message is on its way. I'll be in touch within one working day.</div>
+          <p class="form-note">No spam, ever. Submissions go to a private Google Form I check daily.</p>
         </form>
+        <div class="form-ok" id="formOk" role="status" aria-live="polite">
+          <svg width="56" height="56" viewBox="0 0 48 48" aria-hidden="true">
+            <circle cx="24" cy="24" r="21" fill="rgba(251,97,7,.12)" stroke="#FB6107" stroke-width="2"/>
+            <path d="M14 24.5 L21 31.5 L34 17" fill="none" stroke="#FB6107" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <h3>Message sent</h3>
+          <p>Thanks — I'll be in touch as soon as I'm back at my desk.</p>
+        </div>
       </div>
       <aside class="contact-aside">
         <div class="blk">
           <div class="t">Email</div>
-          <a class="big-link" href="mailto:george@oxfordtechconsulting.com">george@oxfordtechconsulting.com</a>
-        </div>
-        <div class="blk">
-          <div class="t">Prefer to talk?</div>
-          <a class="big-link" href="https://cal.com/your-handle" target="_blank" rel="noopener">Book a 20-min intro call →</a>
-          <p>Evenings work well for US-timezone teams.</p>
+          <a class="big-link" href="mailto:george@oxfordtechconsultants.com">george@oxfordtechconsultants.com</a>
         </div>
         <div class="blk">
           <div class="t">Find me</div>
@@ -580,12 +585,6 @@
     </div>
   </div>
 </section>
-
-<!-- ================= MAP ================= -->
-<div class="map" aria-label="Map of Oxford service area">
-  <iframe title="Oxford service area" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
-    src="https://www.google.com/maps?q=Oxford,%20UK&z=12&output=embed"></iframe>
-</div>
 
 <!-- ================= FOOTER ================= -->
 <footer class="site">
@@ -600,7 +599,7 @@
         <a href="#approach">Approach</a>
         <a href="#about">About</a>
         <a href="#contact">Contact</a>
-        <a href="mailto:george@oxfordtechconsulting.com">Email</a>
+        <a href="mailto:george@oxfordtechconsultants.com">Email</a>
       </nav>
     </div>
     <div class="foot-bottom">
@@ -629,15 +628,20 @@
   // year
   document.getElementById('yr').textContent = new Date().getFullYear();
 
-  // progressive form submit (works with Formspree once endpoint is set; shows inline success)
-  var form = document.getElementById('contactForm'), ok = document.getElementById('formOk');
+  // progressive form submit — posts to Google Forms with mode:'no-cors' so the page stays put.
+  // Response is opaque (Google doesn't send CORS headers), so we optimistically show success.
+  // On success: add .sent to the stage to cross-fade the form out and the confirmation in.
+  var form = document.getElementById('contactForm');
+  var stage = document.getElementById('formStage');
+  var honeypot = document.getElementById('website');
   form.addEventListener('submit', function(e){
     if(!form.checkValidity()){ return; }   // let native validation show
-    if(form.action.indexOf('your-form-id') > -1){ e.preventDefault(); ok.classList.add('show'); form.reset(); return; }
     e.preventDefault();
-    fetch(form.action, { method:'POST', body:new FormData(form), headers:{'Accept':'application/json'} })
-      .then(function(r){ ok.classList.add('show'); form.reset(); })
-      .catch(function(){ window.location.href = 'mailto:george@oxfordtechconsulting.com'; });
+    // Bot in the honeypot? Show the same confirmation, but don't actually submit.
+    if(honeypot && honeypot.value){ stage.classList.add('sent'); return; }
+    fetch(form.action, { method:'POST', mode:'no-cors', body:new FormData(form) })
+      .then(function(){ stage.classList.add('sent'); })
+      .catch(function(){ window.location.href = 'mailto:george@oxfordtechconsultants.com'; });
   });
 </script>
 </body>
