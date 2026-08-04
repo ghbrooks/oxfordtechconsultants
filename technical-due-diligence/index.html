@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="color-scheme" content="light only" />
+<meta name="theme-color" content="#002147" />
+
+<title>Technical Due Diligence for Investors &amp; Acquirers | Oxford Tech Consulting</title>
+<meta name="description" content="Independent technical due diligence on software companies — codebase, team and real risk, assessed by a senior engineer and explained in plain English. Fixed scope, deal-speed turnaround, UK & remote." />
+<link rel="canonical" href="https://oxfordtechconsultants.com/technical-due-diligence" />
+<meta name="robots" content="index,follow" />
+
+<!-- Open Graph / social. TODO: replace og-image.jpg with a bespoke og-tdd.jpg (1200×630) — spec in the build brief. -->
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://oxfordtechconsultants.com/technical-due-diligence" />
+<meta property="og:title" content="Technical Due Diligence for Investors &amp; Acquirers | Oxford Tech Consulting" />
+<meta property="og:description" content="Independent technical due diligence on software companies — assessed by a senior engineer, explained in plain English, delivered at deal speed." />
+<meta property="og:image" content="https://oxfordtechconsultants.com/og-image.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:locale" content="en_GB" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Technical Due Diligence | Oxford Tech Consulting" />
+<meta name="twitter:description" content="Independent technical due diligence — senior engineer, plain English, deal-speed turnaround." />
+<meta name="twitter:image" content="https://oxfordtechconsultants.com/og-image.jpg" />
+
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="/favicon.svg" />
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+
+<!-- Structured data: Service -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "serviceType": "Technical Due Diligence",
+  "name": "Technical Due Diligence",
+  "url": "https://oxfordtechconsultants.com/technical-due-diligence",
+  "description": "Independent technical due diligence on software companies for investors, acquirers and corporate development teams. Codebase, architecture, security, team, delivery, infrastructure, licensing and roadmap credibility — assessed by a senior engineer and reported in plain English.",
+  "provider": {
+    "@type": "Organization",
+    "name": "Oxford Tech Consulting",
+    "url": "https://oxfordtechconsultants.com/",
+    "founder": {
+      "@type": "Person",
+      "name": "George Brooks",
+      "jobTitle": "Senior Full-Stack & Product Engineer",
+      "url": "https://ghbrooks.net",
+      "sameAs": [
+        "https://www.linkedin.com/in/georgehbrooks/",
+        "https://github.com/ghbrooks"
+      ]
+    }
+  },
+  "areaServed": [
+    { "@type": "Country", "name": "United Kingdom" },
+    { "@type": "Place", "name": "Remote" }
+  ],
+  "audience": {
+    "@type": "Audience",
+    "audienceType": "Investors, acquirers and corporate development teams"
+  }
+}
+</script>
+
+<!-- Structured data: FAQ (mirrors §3.9 verbatim; eligible for Google rich results) -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "What does it cost?", "acceptedAnswer": { "@type": "Answer", "text": "Fixed price, quoted after the scoping call, based on codebase size and how deep your timeline lets me go. Typical engagements are priced comparably to a few hours of your lawyers' time — and answer questions the lawyers can't." } },
+    { "@type": "Question", "name": "How fast can you start, and how fast can you finish?", "acceptedAnswer": { "@type": "Answer", "text": "I keep capacity for deal-driven work: starting within days is usually possible, and most engagements complete in 5–10 working days. If you're inside a tight exclusivity window, say so — compressed reviews are possible with narrowed scope." } },
+    { "@type": "Question", "name": "Can the report be shared with co-investors, LPs or the board?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Reports are written to be read by non-technical decision-makers and can be shared under your NDA terms. Many clients circulate the executive summary to the committee and keep the technical appendix for their own engineers." } },
+    { "@type": "Question", "name": "Do you need the target's cooperation?", "acceptedAnswer": { "@type": "Answer", "text": "For a full review, yes — read-only repository and infrastructure access, arranged so it's low-friction for their team. Where cooperation isn't possible yet (pre-term-sheet), I can do a limited outside-in review of public code, deployed artefacts and team signals, clearly labelled as such." } },
+    { "@type": "Question", "name": "What do you assess besides the code?", "acceptedAnswer": { "@type": "Answer", "text": "The team (authorship concentration, bus factor, review culture — the commit history is remarkably honest), the delivery pipeline, the infrastructure and its costs, licensing and IP hygiene, and whether the roadmap being sold is deliverable by this codebase and team." } },
+    { "@type": "Question", "name": "Are you independent?", "acceptedAnswer": { "@type": "Answer", "text": "Completely. No success fees, no ongoing relationship with the target, no reselling. If the code is good, the report says so; if it isn't, the report says that too." } },
+    { "@type": "Question", "name": "What if the deal is confidential even from the target?", "acceptedAnswer": { "@type": "Answer", "text": "That happens. Outside-in reviews use only public material and require no contact with the company. Tell me the constraints on the scoping call and I'll design the scope around them." } }
+  ]
+}
+</script>
+
+<style>
+  /* Shared design tokens & base styles — kept in sync with /index.html.
+     If this file and /index.html drift, /index.html is the source of truth. */
+  :root{
+    color-scheme: light;
+    --oxford:#002147; --oxford-700:#073a66; --ink:#12161D; --paper:#F6F4EE;
+    --card:#FFFFFF; --signal:#C2410C; --signal-700:#9A3412; --signal-bright:#FB6107;
+    --line:#E7E2D6; --line-2:#D9D3C5; --muted:#5B6068; --reverse:#EFEDE6;
+    --nav-h:68px;
+    /* This-page accents: gold to echo the report cover; RAG for the specimen table. */
+    --gold:#c9a227; --gold-soft:#e8c85a;
+    --rag-green:#1a7f4e; --rag-amber:#a86a12; --rag-red:#b3362b;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  body{
+    background:var(--paper); color:var(--ink);
+    font-family:'Hanken Grotesk',system-ui,-apple-system,sans-serif;
+    line-height:1.55; -webkit-font-smoothing:antialiased; overflow-x:hidden;
+  }
+  a{color:inherit}
+  img{display:block;max-width:100%}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 clamp(18px,5vw,40px)}
+  section{scroll-margin-top:var(--nav-h)}
+  .eyebrow{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--signal);font-weight:600}
+  .eyebrow.gold{color:var(--gold)}
+  .skip{position:absolute;left:-999px}
+  .skip:focus{left:12px;top:12px;background:#fff;padding:10px 14px;border-radius:8px;z-index:200;box-shadow:0 4px 20px rgba(0,0,0,.2)}
+
+  /* ---------- NAV ---------- */
+  header.nav{position:sticky;top:0;z-index:100;background:rgba(246,244,238,.82);backdrop-filter:saturate(140%) blur(10px);border-bottom:1px solid transparent;transition:border-color .2s,background .2s}
+  header.nav.scrolled{border-bottom-color:var(--line);background:rgba(246,244,238,.94)}
+  .nav-inner{height:var(--nav-h);display:flex;align-items:center;justify-content:space-between}
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+  .brand .name{font-family:'Bricolage Grotesque';line-height:1;letter-spacing:-.02em}
+  .brand .name b{font-weight:800;color:var(--oxford);font-size:18px}
+  .brand .name span{font-weight:600;color:var(--ink);font-size:18px}
+  .menu{display:flex;align-items:center;gap:6px}
+  .menu a{text-decoration:none;font-weight:500;font-size:15px;color:#2C313B;padding:8px 12px;border-radius:8px}
+  .menu a:hover{background:rgba(0,33,71,.06)}
+  .menu a.cta{background:var(--signal);color:#fff;font-weight:600;padding:9px 16px;margin-left:6px}
+  .menu a.cta:hover{background:var(--signal-700)}
+  .burger{display:none;background:none;border:0;cursor:pointer;padding:8px;border-radius:8px}
+  .burger span{display:block;width:22px;height:2px;background:var(--ink);margin:4px 0;transition:.25s}
+  @media(max-width:820px){
+    .burger{display:block}
+    .menu{position:fixed;inset:var(--nav-h) 0 auto 0;flex-direction:column;align-items:stretch;gap:2px;background:var(--paper);padding:14px clamp(18px,5vw,40px) 22px;border-bottom:1px solid var(--line);transform:translateY(-130%);transition:transform .28s ease;box-shadow:0 14px 30px rgba(0,0,0,.08)}
+    .menu.open{transform:none}
+    .menu a{padding:13px 8px;font-size:17px}
+    .menu a.cta{margin:6px 0 0;text-align:center}
+    .burger.open span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+    .burger.open span:nth-child(2){opacity:0}
+    .burger.open span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+  }
+
+  /* ---------- BUTTONS (shared) ---------- */
+  .btn{display:inline-block;text-decoration:none;font-weight:600;font-size:15px;padding:13px 22px;border-radius:11px;transition:.18s;border:0;cursor:pointer;font-family:inherit}
+  .btn-primary{background:var(--signal);color:#fff}
+  .btn-primary:hover{background:var(--signal-700);transform:translateY(-1px)}
+  .btn-ghost{border:1px solid rgba(255,255,255,.5);color:#fff;background:transparent}
+  .btn-ghost:hover{background:rgba(255,255,255,.1)}
+  .btn-ghost-dark{border:1px solid var(--line-2);color:var(--oxford);background:transparent}
+  .btn-ghost-dark:hover{background:rgba(0,33,71,.05)}
+
+  /* ---------- TDD HERO (dark, echoes report cover) ---------- */
+  .tdd-hero{background:var(--oxford);color:#fff;padding:clamp(72px,10vw,120px) 0 clamp(56px,8vw,88px);position:relative;overflow:hidden}
+  .tdd-hero::before{content:"";position:absolute;inset:0;background:radial-gradient(1000px 500px at 12% 20%, rgba(255,255,255,.06), transparent 60%);pointer-events:none}
+  .tdd-hero .grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(28px,5vw,60px);align-items:center;position:relative}
+  @media(max-width:820px){.tdd-hero .grid{grid-template-columns:1fr}}
+  .tdd-hero .kick{font-family:'JetBrains Mono',monospace;font-size:12.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:20px;font-weight:600}
+  .tdd-hero h1{font-family:'Bricolage Grotesque';font-weight:800;color:#fff;font-size:clamp(34px,5.6vw,56px);line-height:1.02;letter-spacing:-.03em;max-width:16ch}
+  .tdd-hero p.sub{color:#cfd8e6;font-size:clamp(16px,2.2vw,20px);margin:20px 0 28px;max-width:54ch}
+  .tdd-hero .btns{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:22px}
+  .tdd-hero .trustline{color:#9fb0c4;font-size:13.5px;font-family:'JetBrains Mono',monospace;letter-spacing:.02em}
+  .tdd-hero .cover-mount{position:relative;display:flex;justify-content:flex-end}
+  .tdd-hero .cover-mount img{width:100%;max-width:340px;height:auto;border-radius:6px;border:1px solid rgba(255,255,255,.14);box-shadow:0 40px 70px -25px rgba(0,0,0,.75),0 12px 28px rgba(0,0,0,.35);transform:rotate(-2deg)}
+  @media(max-width:820px){.tdd-hero .cover-mount{display:none}}
+
+  /* ---------- TRUST STRIP ---------- */
+  .trust{background:var(--oxford);color:#cdd8e6;border-top:1px solid rgba(255,255,255,.08)}
+  .trust .wrap{display:flex;flex-wrap:wrap;gap:clamp(20px,5vw,56px);justify-content:space-between;align-items:center;padding-top:26px;padding-bottom:26px}
+  .trust .item{display:flex;flex-direction:column;gap:2px}
+  .trust .num{font-family:'Bricolage Grotesque';font-weight:800;font-size:26px;color:#fff;letter-spacing:-.02em}
+  .trust .lbl{font-size:13px;color:#9fb0c4}
+
+  /* ---------- SECTION SHELL ---------- */
+  .sec{padding:clamp(64px,9vw,108px) 0}
+  .sec-head{max-width:64ch;margin-bottom:clamp(34px,5vw,52px)}
+  .sec-head h2{font-family:'Bricolage Grotesque';font-weight:800;font-size:clamp(28px,4.4vw,44px);letter-spacing:-.025em;line-height:1.05;margin:12px 0 14px;color:var(--oxford)}
+  .sec-head p{font-size:clamp(16px,2vw,18px);color:#3A3F49;max-width:64ch}
+
+  /* ---------- CARDS ---------- */
+  .cards-4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  @media(max-width:1000px){.cards-4{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:560px){.cards-4{grid-template-columns:1fr}}
+  .cards-2{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+  @media(max-width:720px){.cards-2{grid-template-columns:1fr}}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px 22px;transition:.2s;position:relative;display:flex;flex-direction:column}
+  .card:hover{transform:translateY(-3px);box-shadow:0 18px 40px -22px rgba(0,33,71,.4);border-color:var(--line-2)}
+  .card .spire{color:var(--signal);margin-bottom:14px}
+  .card h3{font-family:'Bricolage Grotesque';font-weight:600;font-size:18px;color:var(--oxford);margin-bottom:8px;letter-spacing:-.01em}
+  .card p{font-size:14.5px;color:#3A3F49;margin-bottom:14px}
+  .card .stack{font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--muted);letter-spacing:.02em;border-top:1px dashed var(--line-2);padding-top:12px;margin-top:auto}
+
+  /* Bigger cards for deliverables */
+  .card-lg{padding:28px 26px}
+  .card-lg h3{font-size:20px;margin-bottom:10px}
+  .card-lg p{font-size:15.5px}
+  .card-lg .num{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--signal);font-weight:600;letter-spacing:.14em;margin-bottom:6px}
+
+  /* ---------- PROCESS ---------- */
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  @media(max-width:900px){.steps{grid-template-columns:1fr 1fr}}
+  @media(max-width:520px){.steps{grid-template-columns:1fr}}
+  .step{padding:22px 0;border-top:2px solid var(--oxford)}
+  .step .n{font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--signal);font-weight:600;letter-spacing:.08em}
+  .step h3{font-family:'Bricolage Grotesque';font-weight:600;font-size:18px;color:var(--oxford);margin:10px 0 8px;letter-spacing:-.005em}
+  .step p{font-size:14.5px;color:#3A3F49}
+  .step p b{color:var(--ink);font-weight:600}
+  .steps-note{margin-top:18px;font-size:14px;color:var(--muted);font-style:italic}
+
+  /* ---------- SPECIMEN (signature section) ---------- */
+  .specimen{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .specimen-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(30px,5vw,64px);align-items:start}
+  @media(max-width:900px){.specimen-grid{grid-template-columns:1fr}}
+
+  .specimen-cover a{display:block;border-radius:8px;overflow:hidden;box-shadow:0 30px 60px -22px rgba(0,33,71,.35),0 8px 20px rgba(0,33,71,.12);border:1px solid var(--line-2);background:#fff;transition:.25s}
+  .specimen-cover a:hover{transform:translateY(-3px);box-shadow:0 34px 66px -22px rgba(0,33,71,.45),0 10px 24px rgba(0,33,71,.15)}
+  .specimen-cover img{width:100%;height:auto;display:block}
+  .specimen-cover figcaption{text-align:center;font-family:'JetBrains Mono',monospace;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-top:14px}
+
+  .risk-table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  .risk-table th,.risk-table td{text-align:left;padding:13px 16px;border-bottom:1px solid var(--line);font-size:14.5px;color:#23272E;vertical-align:middle}
+  .risk-table th{background:rgba(0,33,71,.03);font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600}
+  .risk-table tr:last-child td{border-bottom:0}
+  .risk-table td.area{font-family:'Bricolage Grotesque';font-weight:600;color:var(--oxford);white-space:nowrap}
+  .risk-table td.rating{white-space:nowrap;width:1%}
+  .risk-verdict{font-family:'Bricolage Grotesque';font-weight:700;color:var(--oxford);font-size:clamp(16px,2vw,18px);margin-top:18px;letter-spacing:-.005em}
+  .risk-verdict .accent{color:var(--signal-700)}
+  .specimen-cta{margin-top:22px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+  .specimen-smallprint{margin-top:18px;font-size:12.5px;color:var(--muted);max-width:62ch;line-height:1.5}
+
+  /* Chip pills — border-only per brief, no filled bg */
+  .chip{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:700;font-family:'JetBrains Mono',monospace;letter-spacing:.1em;text-transform:uppercase;padding:4px 11px 4px 9px;border-radius:999px;border:1px solid;white-space:nowrap;line-height:1}
+  .chip .dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+  .chip-green{color:var(--rag-green);border-color:rgba(26,127,78,.4)}
+  .chip-green .dot{background:var(--rag-green)}
+  .chip-amber{color:var(--rag-amber);border-color:rgba(168,106,18,.4)}
+  .chip-amber .dot{background:var(--rag-amber)}
+  .chip-red{color:var(--rag-red);border-color:rgba(179,54,43,.4)}
+  .chip-red .dot{background:var(--rag-red)}
+
+  /* Risk table → stacked cards on narrow screens */
+  @media(max-width:640px){
+    .risk-table{border-radius:14px}
+    .risk-table thead{display:none}
+    .risk-table,.risk-table tbody{display:block;width:100%}
+    .risk-table tr{display:block;padding:16px;border-bottom:1px solid var(--line)}
+    .risk-table tr:last-child{border-bottom:0}
+    .risk-table td{display:block;width:100%;padding:0;border:0}
+    .risk-table td.area{display:inline-block;margin-right:10px}
+    .risk-table td.rating{display:inline-block;margin-bottom:8px}
+    .risk-table td.headline{color:#3A3F49;font-size:14.5px}
+  }
+
+  /* ---------- INDEPENDENCE (dark) ---------- */
+  .indep{background:var(--oxford);color:#dbe4f0}
+  .indep .sec-head h2{color:#fff}
+  .indep .sec-head p{color:#c4d0de}
+  .indep-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(24px,4vw,44px)}
+  @media(max-width:820px){.indep-grid{grid-template-columns:1fr}}
+  .indep-item{border-top:2px solid var(--gold);padding-top:16px}
+  .indep-item h3{font-family:'Bricolage Grotesque';font-weight:600;font-size:19px;color:#fff;margin-bottom:8px;letter-spacing:-.005em}
+  .indep-item p{font-size:15px;color:#bcc9da}
+
+  /* ---------- ABOUT ---------- */
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,60px);align-items:center}
+  @media(max-width:820px){.about-grid{grid-template-columns:1fr}}
+  .about-grid .photo{border-radius:18px;overflow:hidden;border:1px solid var(--line);aspect-ratio:4/5}
+  .about-grid .photo img{width:100%;height:100%;object-fit:cover;object-position:center 20%;filter:grayscale(1)}
+  .about-copy h2{font-family:'Bricolage Grotesque';font-weight:800;font-size:clamp(26px,4vw,40px);color:var(--oxford);letter-spacing:-.025em;line-height:1.06;margin:12px 0 16px}
+  .about-copy p{font-size:16px;color:#34393F;margin-bottom:14px;max-width:56ch}
+  .about-copy .sign{font-family:'Bricolage Grotesque';font-weight:600;color:var(--oxford);margin-top:6px}
+
+  /* ---------- FAQ ---------- */
+  .faq{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .faq-list{max-width:820px}
+  details.qa{border-bottom:1px solid var(--line);padding:6px 0}
+  details.qa summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 0;font-family:'Bricolage Grotesque';font-weight:600;font-size:clamp(17px,2.2vw,20px);color:var(--oxford)}
+  details.qa summary::-webkit-details-marker{display:none}
+  details.qa summary::after{content:"+";font-family:'JetBrains Mono',monospace;font-weight:600;font-size:22px;color:var(--signal);transition:transform .2s}
+  details.qa[open] summary::after{transform:rotate(45deg)}
+  details.qa p{padding:0 0 20px;font-size:15.5px;color:#34393F;max-width:70ch}
+
+  /* ---------- CONTACT ---------- */
+  .contact{background:var(--oxford);color:#fff}
+  .contact .sec-head h2{color:#fff}
+  .contact .sec-head p{color:#c4d0de}
+  .contact .eyebrow{color:var(--gold)}
+  .contact-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(28px,5vw,56px)}
+  .contact-grid > *{min-width:0}
+  @media(max-width:820px){.contact-grid{grid-template-columns:1fr}}
+  form{display:grid;gap:14px}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:480px){.row2{grid-template-columns:1fr}}
+  label{font-size:13px;color:#bcc9da;display:block;margin-bottom:6px;font-weight:500}
+  input,select,textarea{width:100%;font:inherit;font-size:15px;padding:12px 14px;border-radius:11px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:#fff}
+  input::placeholder,textarea::placeholder{color:#8da0b8}
+  input:focus,select:focus,textarea:focus{outline:2px solid var(--signal);outline-offset:1px;border-color:transparent}
+  form .btn-primary{border:0;cursor:pointer;font:inherit;font-weight:600;font-size:15px;margin-top:4px;justify-self:start;padding:14px 26px}
+  .form-note{font-size:13px;color:#9fb0c4;margin-top:2px}
+  .form-stage{position:relative}
+  .form-stage > form{transition:opacity .28s ease, transform .28s ease}
+  .form-ok{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px;padding:32px 28px;border-radius:14px;background:rgba(251,97,7,.10);border:1px solid var(--signal);opacity:0;pointer-events:none;transform:translateY(8px);transition:opacity .35s ease .04s, transform .35s ease .04s}
+  .form-stage.sent > form{opacity:0;pointer-events:none;transform:translateY(-4px)}
+  .form-stage.sent .form-ok{opacity:1;pointer-events:auto;transform:none}
+  .form-ok h3{font-family:'Bricolage Grotesque';font-weight:700;font-size:22px;color:#fff;letter-spacing:-.01em}
+  .form-ok p{font-size:15px;color:#dbe4f0;max-width:36ch}
+  @media (prefers-reduced-motion:reduce){.form-stage > form, .form-ok{transition:none}.form-ok{transform:none}}
+  .hp{position:absolute !important;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}
+
+  .contact-aside .blk{border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:22px 24px;margin-bottom:16px}
+  .contact-aside .blk .t{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:8px}
+  .contact-aside a.big-link{font-family:'Bricolage Grotesque';font-weight:600;font-size:20px;color:#fff;text-decoration:none;overflow-wrap:anywhere}
+  .contact-aside a.big-link:hover{color:var(--gold-soft)}
+  @media(max-width:480px){.contact-aside a.big-link{font-size:17px}}
+  .contact-aside .blk p{font-size:14px;color:#bcc9da;margin-top:6px}
+  .socials{display:flex;gap:12px;margin-top:4px}
+  .socials a{font-size:14px;color:#c4d0de;text-decoration:none;border:1px solid rgba(255,255,255,.2);padding:8px 14px;border-radius:9px}
+  .socials a:hover{border-color:var(--signal);color:#fff}
+
+  /* ---------- FOOTER ---------- */
+  footer.site{background:var(--ink);color:#aeb4bd;padding:48px 0 36px}
+  .foot-top{display:flex;justify-content:space-between;gap:28px;flex-wrap:wrap;align-items:flex-start}
+  .foot-brand{display:flex;align-items:center;gap:10px}
+  .foot-brand b{font-family:'Bricolage Grotesque';font-weight:800;color:#fff;font-size:17px}
+  .foot-brand span{font-family:'Bricolage Grotesque';font-weight:600;color:#c7ccd3;font-size:17px}
+  .foot-links{display:flex;gap:22px;flex-wrap:wrap}
+  .foot-links a{color:#aeb4bd;text-decoration:none;font-size:14px}
+  .foot-links a:hover{color:#fff}
+  .foot-bottom{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:30px;padding-top:22px;border-top:1px solid rgba(255,255,255,.08);font-size:12.5px;color:#7b818b}
+  .foot-bottom .mono{font-family:'JetBrains Mono',monospace}
+
+  /* Visible focus ring across the board */
+  a:focus-visible, button:focus-visible, summary:focus-visible{outline:2px solid var(--signal);outline-offset:3px;border-radius:6px}
+  .tdd-hero a:focus-visible, .indep a:focus-visible, .contact a:focus-visible{outline-color:var(--gold-soft)}
+</style>
+</head>
+<body>
+<a href="#contact" class="skip">Skip to contact</a>
+
+<!-- ================= NAV ================= -->
+<header class="nav" id="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="/" aria-label="Oxford Tech Consulting home">
+      <svg width="26" height="26" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 4 L31 36 L20 29 L9 36 Z" fill="#FB6107"/></svg>
+      <span class="name"><b>Oxford</b> <span>Tech Consulting</span></span>
+    </a>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="menu" id="menu" aria-label="Primary">
+      <a href="/#services">Services</a>
+      <a href="/#approach">Approach</a>
+      <a href="/#about">About</a>
+      <a href="#contact" class="cta">Get in touch</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ================= HERO ================= -->
+<section class="tdd-hero" id="top">
+  <div class="wrap">
+    <div class="grid">
+      <div>
+        <p class="kick">For investors &amp; acquirers</p>
+        <h1>Know what you're buying, before you commit.</h1>
+        <p class="sub">Independent technical due diligence on software companies. I assess the codebase, the team and the real risk — then give you a report you can put in front of an investment committee, in language everyone in the room understands.</p>
+        <div class="btns">
+          <a href="#contact" class="btn btn-primary">Book an intro call</a>
+          <a href="/downloads/otc-sample-technical-due-diligence-umami.pdf" class="btn btn-ghost" target="_blank" rel="noopener">Read a sample report</a>
+        </div>
+        <p class="trustline">Independent — no stake in the deal &nbsp;·&nbsp; NDA before anything else &nbsp;·&nbsp; Senior engineer, start to finish</p>
+      </div>
+      <div class="cover-mount" aria-hidden="true">
+        <img src="/downloads/report-cover.png" alt="" width="900" height="1273" loading="eager" decoding="async" />
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TRUST ================= -->
+<div class="trust">
+  <div class="wrap">
+    <div class="item"><span class="num">15+ yrs</span><span class="lbl">building &amp; shipping software</span></div>
+    <div class="item"><span class="num">10,000+</span><span class="lbl">customers scaled on platforms I've built</span></div>
+    <div class="item"><span class="num">5–10 days</span><span class="lbl">typical engagement, matched to deal timelines</span></div>
+    <div class="item"><span class="num">1 pair of eyes</span><span class="lbl">the person you brief is the person who reviews the code</span></div>
+  </div>
+</div>
+
+<!-- ================= WHEN ================= -->
+<section class="sec" id="when">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">When this matters</span>
+      <h2>Four moments where a technical view changes the deal</h2>
+    </div>
+    <div class="cards-4">
+      <article class="card">
+        <h3>Before the term sheet</h3>
+        <p>You've seen the pitch and the metrics. Has anyone senior actually read the code that produces them? A short review now is cheaper than a surprise after close.</p>
+        <div class="stack">seed · Series A · angel syndicates</div>
+      </article>
+      <article class="card">
+        <h3>Before an acquisition</h3>
+        <p>The data room says one thing; the repository says what's true. I verify that the product, the tech debt and the team match what's being sold.</p>
+        <div class="stack">M&amp;A · acqui-hire · corporate development</div>
+      </article>
+      <article class="card">
+        <h3>Portfolio health check</h3>
+        <p>A company you've already backed is missing deadlines or burning through engineers. I find out whether it's the code, the team, or the plan.</p>
+        <div class="stack">post-investment · board request</div>
+      </article>
+      <article class="card">
+        <h3>Before a follow-on round</h3>
+        <p>The roadmap promises 10× scale. I tell you whether this codebase can deliver it — and what it will cost if it can't.</p>
+        <div class="stack">Series B+ · growth equity</div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SCOPE ================= -->
+<section class="sec" id="scope" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Scope</span>
+      <h2>Eight areas, one clear picture</h2>
+      <p>Every engagement covers the areas below, weighted to your deal. You get a rating and a plain-English finding for each — no jargon without a translation.</p>
+    </div>
+    <div class="cards-4">
+      <article class="card"><h3>Architecture</h3><p>Is the system built to do what the company claims — and what breaks first at 10× the load?</p><div class="stack">architecture · data model · scaling path</div></article>
+      <article class="card"><h3>Code quality &amp; tech debt</h3><p>What's slowing the team down, what's about to break, and what it will cost to fix.</p><div class="stack">readability · testing · debt inventory</div></article>
+      <article class="card"><h3>Security</h3><p>Authentication, injection surfaces, secret handling, and how customer data is actually protected.</p><div class="stack">authN/authZ · secrets · OWASP</div></article>
+      <article class="card"><h3>Team &amp; key-person risk</h3><p>Who really wrote this? Commit history doesn't lie about bus factor.</p><div class="stack">authorship · bus factor · hiring needs</div></article>
+      <article class="card"><h3>Delivery &amp; CI/CD</h3><p>How safely and how often can this team ship? The pipeline tells the truth.</p><div class="stack">pipelines · release cadence · rollback</div></article>
+      <article class="card"><h3>Infrastructure &amp; cost</h3><p>What it costs to run per customer today, and at the scale in the deck.</p><div class="stack">cloud spend · unit economics · vendor lock-in</div></article>
+      <article class="card"><h3>Licensing &amp; IP</h3><p>Open-source obligations, contributor IP, and anything that compromises what you're buying.</p><div class="stack">licences · SBOM · IP assignment</div></article>
+      <article class="card"><h3>Roadmap credibility</h3><p>Whether the plan being sold is one this codebase and this team can deliver.</p><div class="stack">feasibility · timeline risk · dependencies</div></article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= DELIVERABLES ================= -->
+<section class="sec" id="deliverables" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Deliverables</span>
+      <h2>A report the whole room can read</h2>
+    </div>
+    <div class="cards-2">
+      <article class="card card-lg">
+        <div class="num">01</div>
+        <h3>Written report</h3>
+        <p>Findings by area, each with a Low / Moderate / Elevated rating and a plain-English explanation. Technical appendix for your engineers; executive summary for everyone else.</p>
+      </article>
+      <article class="card card-lg">
+        <div class="num">02</div>
+        <h3>Risk register &amp; red flags</h3>
+        <p>Every material risk, rated and prioritised, with remediation effort estimated in sprints — so you know what's a deal point and what's a post-close fix.</p>
+      </article>
+      <article class="card card-lg">
+        <div class="num">03</div>
+        <h3>Recommendations mapped to the deal</h3>
+        <p>Which items belong in the term sheet (retention, escrow, warranties), which belong in a 90-day plan, and which you can safely ignore.</p>
+      </article>
+      <article class="card card-lg">
+        <div class="num">04</div>
+        <h3>Verbal debrief + question window</h3>
+        <p>A call to walk your team through it, and two weeks of follow-up questions included. Reports can be shared with co-investors and LPs under your NDA terms.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PROCESS ================= -->
+<section class="sec" id="process">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">How it works</span>
+      <h2>Built for deal timelines</h2>
+      <p>Deals don't wait, and neither does this. A typical engagement runs five to ten working days from access to debrief — scoped to what your timeline allows.</p>
+    </div>
+    <div class="steps">
+      <div class="step"><div class="n">01</div><h3>Scoping call</h3><p><b>Day 0.</b> Free, no obligation. You tell me about the deal, the company and your timeline; I tell you exactly what I can assess in it, at a fixed price.</p></div>
+      <div class="step"><div class="n">02</div><h3>NDA &amp; access</h3><p><b>Days 1–2.</b> NDA signed (yours or mine), then read-only access to repositories, CI and infrastructure — arranged with the target so their team barely notices.</p></div>
+      <div class="step"><div class="n">03</div><h3>The review</h3><p><b>Days 3–8.</b> I read the code, the history, the pipelines and the infrastructure. You get a mid-point flag if I find anything that should change your negotiating position immediately.</p></div>
+      <div class="step"><div class="n">04</div><h3>Report &amp; debrief</h3><p><b>By day 10.</b> Written report delivered, walked through on a call, with a two-week window for follow-up questions.</p></div>
+    </div>
+    <p class="steps-note">Need it faster? Compressed reviews for tight exclusivity windows are possible — say so on the scoping call.</p>
+  </div>
+</section>
+
+<!-- ================= SPECIMEN (signature) ================= -->
+<section class="specimen sec" id="sample">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">See the real thing</span>
+      <h2>Don't take my word for it — read a report</h2>
+      <p>To show exactly what you'd receive, I ran the full methodology on a real, publicly available codebase: <a href="https://github.com/umami-software/umami" target="_blank" rel="noopener" style="text-decoration:underline;text-decoration-color:var(--line-2);text-underline-offset:3px">Umami</a>, an open-source web analytics platform with a commercial company behind it — 58,000 lines of TypeScript, a real product, real findings. Prepared from public code only; client engagements go much deeper.</p>
+    </div>
+
+    <div class="specimen-grid">
+      <figure class="specimen-cover">
+        <a href="/downloads/otc-sample-technical-due-diligence-umami.pdf" target="_blank" rel="noopener" aria-label="Open the sample technical due diligence report (PDF)">
+          <img src="/downloads/report-cover.png" alt="Cover of the sample technical due diligence report on Umami" width="900" height="1273" loading="lazy" decoding="async" />
+        </a>
+        <figcaption>Sample report &middot; 6 pages &middot; PDF</figcaption>
+      </figure>
+
+      <div>
+        <table class="risk-table" aria-label="Sample report — executive summary risk register">
+          <thead>
+            <tr><th>Area</th><th>Rating</th><th>Headline</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="area">Architecture</td>
+              <td class="rating"><span class="chip chip-green"><span class="dot"></span>Low risk</span></td>
+              <td class="headline">Clean monolith with a credible scaling path.</td>
+            </tr>
+            <tr>
+              <td class="area">Code quality &amp; testing</td>
+              <td class="rating"><span class="chip chip-green"><span class="dot"></span>Low risk</span></td>
+              <td class="headline">TypeScript throughout, unit + e2e suites.</td>
+            </tr>
+            <tr>
+              <td class="area">Security</td>
+              <td class="rating"><span class="chip chip-amber"><span class="dot"></span>Moderate</span></td>
+              <td class="headline">Weak secret default and legacy tokens need fixing.</td>
+            </tr>
+            <tr>
+              <td class="area">Delivery &amp; CI/CD</td>
+              <td class="rating"><span class="chip chip-amber"><span class="dot"></span>Moderate</span></td>
+              <td class="headline">E2E tests and dependency scanning not gated.</td>
+            </tr>
+            <tr>
+              <td class="area">Team &amp; key-person</td>
+              <td class="rating"><span class="chip chip-red"><span class="dot"></span>Elevated</span></td>
+              <td class="headline">~70% of all commits from one founder.</td>
+            </tr>
+            <tr>
+              <td class="area">Licensing &amp; IP</td>
+              <td class="rating"><span class="chip chip-green"><span class="dot"></span>Low risk</span></td>
+              <td class="headline">MIT core; open-core boundary to verify.</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="risk-verdict"><span class="accent">Overall:</span> Moderate risk — investable, with conditions.</p>
+        <div class="specimen-cta">
+          <a href="/downloads/otc-sample-technical-due-diligence-umami.pdf" class="btn btn-primary" download>Download the sample report (PDF)</a>
+        </div>
+        <p class="specimen-smallprint">Specimen prepared from public source code (v3.2.0, August 2026) to demonstrate structure and depth. Not investment advice; findings may since have been addressed by the maintainers.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= INDEPENDENCE ================= -->
+<section class="indep sec" id="independence">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow gold">Independence &amp; confidentiality</span>
+      <h2>Your interests, and only your interests</h2>
+    </div>
+    <div class="indep-grid">
+      <div class="indep-item">
+        <h3>No stake in the deal</h3>
+        <p>I'm not the seller's agency, the buyer's banker, or anyone's reseller. I don't take success fees. You get the same report whether the answer helps the deal or kills it.</p>
+      </div>
+      <div class="indep-item">
+        <h3>NDA-first, always</h3>
+        <p>Nothing starts before confidentiality is signed — yours or mine. Access is read-only, scoped, and revoked the day the engagement ends. Reports are shareable with your co-investors and LPs under your NDA terms.</p>
+      </div>
+      <div class="indep-item">
+        <h3>Senior all the way down</h3>
+        <p>No juniors, no offshoring, no hand-offs. The person who scopes the work, reads the code and writes the report is the same person — me.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section class="sec" id="about">
+  <div class="wrap about-grid">
+    <div class="photo">
+      <picture>
+        <source type="image/webp" srcset="/george-portrait-600.webp 600w, /george-portrait.webp 1200w" sizes="(max-width:820px) 92vw, (max-width:1120px) 46vw, 530px">
+        <img src="/george-portrait-600.jpg" srcset="/george-portrait-600.jpg 600w, /george-portrait.jpg 1200w" sizes="(max-width:820px) 92vw, (max-width:1120px) 46vw, 530px" alt="George Brooks" loading="lazy" decoding="async" width="1200" height="1800" />
+      </picture>
+    </div>
+    <div class="about-copy">
+      <span class="eyebrow">Who's reviewing</span>
+      <h2>One senior engineer is exactly what due diligence needs</h2>
+      <p>I'm George Brooks — a senior full-stack and product engineer based in Oxford. I've spent 15+ years building and scaling software: platforms grown past 10,000 customers, and complex, data-heavy applications used in demanding, high-stakes environments. I've sat on the building side of "can this codebase deliver the roadmap?" more times than I can count — which is precisely the question your diligence needs answered.</p>
+      <p>Diligence by committee dilutes judgement. A big-firm review is assembled by juniors and signed by a partner who never opened the repository. Here, one senior pair of eyes sees everything — the code, the history, the pipelines — and one accountable person tells you what it means. For engagements that genuinely need a second specialist (deep pen-testing, for instance), I'll say so and bring one in under the same NDA.</p>
+      <div class="sign">— George</div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section class="faq sec" id="faq">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Investor-specific questions</span>
+      <h2>Good to know</h2>
+    </div>
+    <div class="faq-list">
+      <details class="qa"><summary>What does it cost?</summary><p>Fixed price, quoted after the scoping call, based on codebase size and how deep your timeline lets me go. Typical engagements are priced comparably to a few hours of your lawyers' time — and answer questions the lawyers can't.</p></details>
+      <details class="qa"><summary>How fast can you start, and how fast can you finish?</summary><p>I keep capacity for deal-driven work: starting within days is usually possible, and most engagements complete in 5–10 working days. If you're inside a tight exclusivity window, say so — compressed reviews are possible with narrowed scope.</p></details>
+      <details class="qa"><summary>Can the report be shared with co-investors, LPs or the board?</summary><p>Yes. Reports are written to be read by non-technical decision-makers and can be shared under your NDA terms. Many clients circulate the executive summary to the committee and keep the technical appendix for their own engineers.</p></details>
+      <details class="qa"><summary>Do you need the target's cooperation?</summary><p>For a full review, yes — read-only repository and infrastructure access, arranged so it's low-friction for their team. Where cooperation isn't possible yet (pre-term-sheet), I can do a limited outside-in review of public code, deployed artefacts and team signals, clearly labelled as such.</p></details>
+      <details class="qa"><summary>What do you assess besides the code?</summary><p>The team (authorship concentration, bus factor, review culture — the commit history is remarkably honest), the delivery pipeline, the infrastructure and its costs, licensing and IP hygiene, and whether the roadmap being sold is deliverable by this codebase and team.</p></details>
+      <details class="qa"><summary>Are you independent?</summary><p>Completely. No success fees, no ongoing relationship with the target, no reselling. If the code is good, the report says so; if it isn't, the report says that too.</p></details>
+      <details class="qa"><summary>What if the deal is confidential even from the target?</summary><p>That happens. Outside-in reviews use only public material and require no contact with the company. Tell me the constraints on the scoping call and I'll design the scope around them.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section class="contact sec" id="contact">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Start here</span>
+      <h2>Tell me about the deal</h2>
+      <p>A sentence is enough — stage, rough timeline, and what's worrying you. Everything you send is treated as confidential from the first message, NDA or not. I'll reply the same working day.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="form-stage" id="formStage">
+        <form id="contactForm" action="https://docs.google.com/forms/d/e/1FAIpQLSeB1wcxL0DhRsuORsZgkkP3OAZEw9t_alezEM0UC9W8rGnyIA/formResponse" method="POST" novalidate>
+          <div class="hp" aria-hidden="true">
+            <label for="website">Website (leave blank)</label>
+            <input id="website" name="website" type="text" tabindex="-1" autocomplete="off" />
+          </div>
+          <div class="row2">
+            <div><label for="name">Name</label><input id="name" name="entry.329335532" type="text" placeholder="Jane Smith" required /></div>
+            <div><label for="email">Email</label><input id="email" name="entry.114554541" type="email" placeholder="jane@fund.com" required /></div>
+          </div>
+          <div class="row2">
+            <div><label for="phone">Phone <span style="color:#7b8aa0">(optional)</span></label><input id="phone" name="entry.1372282562" type="tel" placeholder="Your number" /></div>
+            <div><label for="company">Firm <span style="color:#7b8aa0">(optional)</span></label><input id="company" name="entry.1934747598" type="text" placeholder="Your fund or firm" /></div>
+          </div>
+          <div><label for="message">About the deal</label><textarea id="message" name="entry.250928484" rows="4" placeholder="A sentence or two: stage, rough timeline, and what's worrying you…" required></textarea></div>
+          <button type="submit" class="btn-primary btn">Send message</button>
+          <p class="form-note">Treated as confidential from the first message. Submissions go to a private Google Form I check daily.</p>
+        </form>
+        <output class="form-ok" id="formOk" aria-live="polite">
+          <svg width="56" height="56" viewBox="0 0 48 48" aria-hidden="true">
+            <circle cx="24" cy="24" r="21" fill="rgba(251,97,7,.12)" stroke="#FB6107" stroke-width="2"/>
+            <path d="M14 24.5 L21 31.5 L34 17" fill="none" stroke="#FB6107" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <h3>Thanks</h3>
+          <p>I'll be in touch the same working day.</p>
+        </output>
+      </div>
+      <aside class="contact-aside">
+        <div class="blk">
+          <div class="t">Email</div>
+          <a class="big-link" href="mailto:george@oxfordtechconsultants.com">george@<wbr>oxfordtechconsultants.com</a>
+        </div>
+        <div class="blk">
+          <div class="t">Phone</div>
+          <a class="big-link js-phone" href="#" data-a="8k0z1v5" data-b="0q7w7e7r7t7y0" rel="nofollow">Show number</a>
+        </div>
+        <div class="blk">
+          <div class="t">Find me</div>
+          <div class="socials">
+            <a href="https://www.linkedin.com/in/georgehbrooks/" target="_blank" rel="noopener">LinkedIn</a>
+            <a href="https://github.com/ghbrooks" target="_blank" rel="noopener">GitHub</a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <svg width="24" height="24" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 4 L31 36 L20 29 L9 36 Z" fill="#FB6107"/></svg>
+        <div><b>Oxford</b> <span>Tech Consulting</span></div>
+      </div>
+      <nav class="foot-links" aria-label="Footer">
+        <a href="/#services">Services</a>
+        <a href="/#approach">Approach</a>
+        <a href="/#about">About</a>
+        <a href="/technical-due-diligence">Technical Due Diligence</a>
+        <a href="#contact">Contact</a>
+        <a href="mailto:george@oxfordtechconsultants.com">Email</a>
+      </nav>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span id="yr"></span> Oxford Tech Consulting · Oxford, UK</span>
+      <span class="mono">// senior software, AI &amp; product — built fast in Oxford</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // sticky nav border on scroll
+  var nav = document.getElementById('nav');
+  var onScroll = function(){ nav.classList.toggle('scrolled', window.scrollY > 8); };
+  onScroll(); window.addEventListener('scroll', onScroll, {passive:true});
+
+  // mobile menu
+  var burger = document.getElementById('burger'), menu = document.getElementById('menu');
+  burger.addEventListener('click', function(){
+    var open = menu.classList.toggle('open'); burger.classList.toggle('open', open);
+    burger.setAttribute('aria-expanded', open);
+  });
+  menu.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){ menu.classList.remove('open'); burger.classList.remove('open'); burger.setAttribute('aria-expanded','false'); });
+  });
+
+  // year
+  document.getElementById('yr').textContent = new Date().getFullYear();
+
+  // phone: assembled at runtime so digits never appear contiguously in HTML source.
+  (function(){
+    var el = document.querySelector('.js-phone');
+    if(!el) return;
+    var digits = (el.dataset.a + el.dataset.b).replace(/\D/g,'').split('').reverse().join('');
+    var intl = digits.slice(1);
+    el.href = 'tel:+44' + intl;
+    el.textContent = '+44 (0) ' + intl.slice(0,4) + ' ' + intl.slice(4);
+    el.removeAttribute('data-a');
+    el.removeAttribute('data-b');
+  })();
+
+  // Progressive form submit. Prepends a source tag to the message so TDD enquiries
+  // are identifiable in the Google Form responses spreadsheet without needing a
+  // separate form or field.
+  var form = document.getElementById('contactForm');
+  var stage = document.getElementById('formStage');
+  var honeypot = document.getElementById('website');
+  var messageField = document.getElementById('message');
+  form.addEventListener('submit', function(e){
+    if(!form.checkValidity()){ return; }
+    e.preventDefault();
+    if(honeypot && honeypot.value){ stage.classList.add('sent'); return; }
+    var original = messageField.value;
+    if(!/^\[source:\s*tdd-page\]/i.test(original)){
+      messageField.value = '[source: tdd-page]\n\n' + original;
+    }
+    fetch(form.action, { method:'POST', mode:'no-cors', body:new FormData(form) })
+      .then(function(){ stage.classList.add('sent'); })
+      .catch(function(){ window.location.href = 'mailto:george@oxfordtechconsultants.com'; })
+      .finally(function(){ messageField.value = original; });
+  });
+
+</script>
+</body>
+</html>

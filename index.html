@@ -195,6 +195,9 @@
   .big .panel .tag{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#FFB07A}
   .big .panel h3{font-family:'Bricolage Grotesque';font-weight:700;font-size:21px;color:#fff;margin:8px 0 8px}
   .big .panel p{font-size:14.5px;color:#bcc9da}
+  a.panel{transition:transform .18s,box-shadow .18s}
+  a.panel:hover{transform:translateY(-3px);box-shadow:0 22px 44px -22px rgba(0,33,71,.55)}
+  a.panel:hover h3{color:#FFB07A}
 
   /* ---------- APPROACH ---------- */
   .approach{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
@@ -445,11 +448,11 @@
         <h3>Fractional CTO &amp; Technical Leadership</h3>
         <p>Senior technical direction without a full-time hire. Strategy, architecture, hiring and a steady hand to keep your team and roadmap on track.</p>
       </div>
-      <div class="panel">
+      <a class="panel" href="/technical-due-diligence" style="text-decoration:none;display:block">
         <span class="tag">For investors &amp; acquirers</span>
         <h3>Technical Due Diligence</h3>
         <p>Buying, investing in, or partnering with a tech company? I'll assess the codebase, team and real risk — in clear language — before you commit.</p>
-      </div>
+      </a>
     </div>
   </div>
 </section>
@@ -595,6 +598,7 @@
         <a href="#services">Services</a>
         <a href="#approach">Approach</a>
         <a href="#about">About</a>
+        <a href="/technical-due-diligence">Technical Due Diligence</a>
         <a href="#contact">Contact</a>
         <a href="mailto:george@oxfordtechconsultants.com">Email</a>
       </nav>
