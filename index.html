@@ -289,6 +289,15 @@
   }
   /* Honeypot — invisible to humans, visible to dumb bots that fill every input. */
   .hp{position:absolute !important;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}
+  /* human-check math captcha */
+  .captcha{display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap}
+  .captcha .q{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:11px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.04);min-height:46px}
+  .captcha .q img{height:24px;width:auto;display:block;image-rendering:-webkit-optimize-contrast}
+  .captcha .q .txt{font-family:'JetBrains Mono',monospace;font-size:17px;color:#fff;letter-spacing:.03em}
+  .captcha .ans{flex:1;min-width:120px}
+  .captcha .ans input{max-width:120px}
+  .btn-primary[disabled]{opacity:.45;cursor:not-allowed;transform:none}
+  .btn-primary[disabled]:hover{background:var(--signal);transform:none}
 
   .contact-aside .blk{border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:22px 24px;margin-bottom:16px}
   .contact-aside .blk .t{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#FFB07A;margin-bottom:8px}
@@ -553,7 +562,21 @@
             <div><label for="company">Company <span style="color:#7b8aa0">(optional)</span></label><input id="company" name="entry.1934747598" type="text" placeholder="Your company" /></div>
           </div>
           <div><label for="message">Message</label><textarea id="message" name="entry.250928484" rows="4" placeholder="A few lines about your project, timeline and goals…" required></textarea></div>
-          <button type="submit" class="btn-primary btn">Send message</button>
+          <div class="captcha">
+            <div class="ans">
+              <label for="captcha">Quick human check</label>
+              <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+                <div class="q" id="captchaQ" aria-label="Math question">
+                  <span class="txt" id="captchaTxt">&nbsp;</span>
+                  <img id="captchaImg" alt="" hidden />
+                  <span class="txt">= ?</span>
+                </div>
+                <input id="captcha" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" placeholder="Answer" required aria-describedby="captchaHelp" style="max-width:120px" />
+              </div>
+              <p class="form-note" id="captchaHelp">Answer the sum to enable the submit button.</p>
+            </div>
+          </div>
+          <button type="submit" class="btn-primary btn" id="sendBtn" disabled aria-disabled="true">Send message</button>
           <p class="form-note">No spam, ever. Submissions go to a private Google Form I check daily.</p>
         </form>
         <output class="form-ok" id="formOk" aria-live="polite">
@@ -649,12 +672,52 @@
   var form = document.getElementById('contactForm');
   var stage = document.getElementById('formStage');
   var honeypot = document.getElementById('website');
+
+  // Human-check math captcha. Pool of pre-generated PNGs (see /captcha/) with known answers;
+  // one is chosen at page load. Submit button stays disabled until the answer matches.
+  // Falls back to plain text if the image pool isn't available.
+  var CAPTCHA_POOL = [
+    {img:'captcha/eq-01.png', a:12, t:'7 + 5'},
+    {img:'captcha/eq-02.png', a:17, t:'9 + 8'},
+    {img:'captcha/eq-03.png', a:25, t:'20 + 5'},
+    {img:'captcha/eq-04.png', a:14, t:'6 + 8'},
+    {img:'captcha/eq-05.png', a:21, t:'13 + 8'},
+    {img:'captcha/eq-06.png', a:19, t:'11 + 8'},
+    {img:'captcha/eq-07.png', a:23, t:'15 + 8'},
+    {img:'captcha/eq-08.png', a:16, t:'9 + 7'},
+    {img:'captcha/eq-09.png', a:11, t:'4 + 7'},
+    {img:'captcha/eq-10.png', a:18, t:'12 + 6'},
+    {img:'captcha/eq-11.png', a:27, t:'19 + 8'},
+    {img:'captcha/eq-12.png', a:13, t:'6 + 7'}
+  ];
+  var pick = CAPTCHA_POOL[Math.floor(Math.random()*CAPTCHA_POOL.length)];
+  var sendBtn = document.getElementById('sendBtn');
+  var captchaInput = document.getElementById('captcha');
+  var captchaImg = document.getElementById('captchaImg');
+  var captchaTxt = document.getElementById('captchaTxt');
+  // Try to load the PNG; if it fails (dev before assets exist), fall back to the text equation.
+  captchaImg.onload = function(){ captchaImg.hidden = false; captchaTxt.textContent = ''; };
+  captchaImg.onerror = function(){ captchaImg.hidden = true; captchaTxt.textContent = pick.t; };
+  captchaImg.src = pick.img;
+  function updateSend(){
+    var ok = form.checkValidity() && parseInt(captchaInput.value,10) === pick.a;
+    sendBtn.disabled = !ok;
+    sendBtn.setAttribute('aria-disabled', ok ? 'false' : 'true');
+  }
+  form.addEventListener('input', updateSend);
+  form.addEventListener('change', updateSend);
+
   form.addEventListener('submit', function(e){
     if(!form.checkValidity()){ return; }   // let native validation show
     e.preventDefault();
+    // Captcha guard — belt and braces alongside the disabled button.
+    if(parseInt(captchaInput.value,10) !== pick.a){ captchaInput.focus(); return; }
     // Bot in the honeypot? Show the same confirmation, but don't actually submit.
     if(honeypot && honeypot.value){ stage.classList.add('sent'); return; }
-    fetch(form.action, { method:'POST', mode:'no-cors', body:new FormData(form) })
+    // Strip the captcha field before posting — Google Forms doesn't expect it.
+    var fd = new FormData(form);
+    fd.delete('captcha');
+    fetch(form.action, { method:'POST', mode:'no-cors', body:fd })
       .then(function(){ stage.classList.add('sent'); })
       .catch(function(){ window.location.href = 'mailto:george@oxfordtechconsultants.com'; });
   });
